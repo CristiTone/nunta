@@ -755,6 +755,37 @@
       color: var(--mint);
       line-height: 1;
     }
+    
+.guest-type {
+  display: grid;
+  gap: .35rem;
+  margin-bottom: 1rem;
+}
+
+.guest-counter-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.guest-type-label {
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.guest-note {
+  font-size: .8rem;
+  opacity: .7;
+}
+
+.guest-hint {
+  font-size: .75rem;
+  font-style: italic;
+  opacity: .6;
+  line-height: 1.4;
+}
+
 
     /* dietary radios */
     .radio-group {
@@ -2033,16 +2064,40 @@
       <!-- collapsed when declining -->
       <div id="acceptFields" class="collapsed">
 
-        <div class="field">
-          <label data-i18n="guestsLbl">Număr de invitați (inclusiv tu)</label>
-          <div class="guest-counter">
-            <button type="button" class="gc-btn" id="gcMinus" aria-label="Scade">−</button>
-            <span class="gc-count" id="gcDisplay">1</span>
-            <button type="button" class="gc-btn" id="gcPlus" aria-label="Adaugă">+</button>
-            <span style="opacity:.6; font-size:.84rem; margin-left:.4rem;" data-i18n="persons">persoană/persoane</span>
-          </div>
-          <input type="hidden" id="gcVal" name="guests" value="1" />
-        </div>
+
+<div class="field">
+  <label data-i18n="guestsLbl">Număr de invitați (inclusiv tu)</label>
+
+  <div class="guest-type">
+    <div class="guest-counter-line">
+      <span class="guest-type-label" data-i18n="adultsLbl">Adulți</span>
+      <div class="guest-counter">
+        <button type="button" class="gc-btn" id="adultsMinus" aria-label="Scade">−</button>
+        <span class="gc-count" id="adultsDisplay">1</span>
+        <button type="button" class="gc-btn" id="adultsPlus" aria-label="Adaugă">+</button>
+      </div>
+    </div>
+    <small class="guest-note" data-i18n="adultsNote">Meniu standard</small>
+  </div>
+
+  <div class="guest-type">
+    <div class="guest-counter-line">
+      <span class="guest-type-label" data-i18n="childrenLbl">Copii</span>
+      <div class="guest-counter">
+        <button type="button" class="gc-btn" id="childrenMinus" aria-label="Scade">−</button>
+        <span class="gc-count" id="childrenDisplay">0</span>
+        <button type="button" class="gc-btn" id="childrenPlus" aria-label="Adaugă">+</button>
+      </div>
+    </div>
+    <small class="guest-note" data-i18n="childrenNote">Meniu special pentru copii</small>
+    <small class="guest-hint" data-i18n="childrenHint">(Doar copiii pentru care dorești meniu special pentru copii.)</small>
+  </div>
+
+  <input type="hidden" id="gcVal" name="guests" value="1" />
+  <input type="hidden" id="adultsVal" value="1" />
+  <input type="hidden" id="childrenVal" value="0" />
+</div>
+
 
         <div class="field">
           <label data-i18n="dietLbl">Cerințe alimentare speciale?</label>
@@ -2150,19 +2205,24 @@
         attendPh: "— Selectează —",
         attendYes: "Accept cu drag ✓",
         attendNo: "Refuz cu regret ✗",
-        guestsLbl: "Număr de invitați (inclusiv tu)",
-        persons: "persoană/persoane",
-        dietLbl: "Cerințe alimentare speciale?",
-        dietNoLbl: "Nu", dietYesLbl: "Da",
-        dietPh: "Ex: vegan, fără gluten, alergie la nuci...",
-        accomLbl: "Ai nevoie de cazare?",
-        accomPh: "— Selectează —",
-        accomS: "Da — cameră single",
-        accomD: "Da — cameră dublă",
-        accomF: "Da — cameră familială",
-        accomN: "Nu, mă descurc singur/ă",
-        msgLbl: "Un mesaj pentru noi 💌",
-        msgPh: "Scrie-ne urările tale aici…",
+guestsLbl: "Număr de invitați (inclusiv tu)",
+adultsLbl: "Adulți",
+adultsNote: "Meniu standard",
+childrenLbl: "Copii",
+childrenNote: "Meniu special pentru copii",
+childrenHint: "(Doar copiii pentru care dorești meniu special pentru copii.)",
+persons: "persoană/persoane",
+dietLbl: "Cerințe alimentare speciale?",
+dietNoLbl: "Nu", dietYesLbl: "Da",
+dietPh: "Ex: vegan, fără gluten, alergie la nuci...",
+accomLbl: "Ai nevoie de cazare?",
+accomPh: "— Selectează —",
+accomS: "Da — cameră single",
+accomD: "Da — cameră dublă",
+accomF: "Da — cameră familială",
+accomN: "Nu, mă descurc singur/ă",
+msgLbl: "Un mesaj pentru noi 💌",
+msgPh: "Scrie-ne urările tale aici…",
         submitBtn: "Trimite RSVP →",
         submittingBtn: "Se trimite...",
         successTitle: "Mulțumim din suflet!",
@@ -2217,20 +2277,25 @@
         attendLbl: "Will you attend? *",
         attendPh: "— Please select —",
         attendYes: "Joyfully accept ✓",
-        attendNo: "Regretfully decline ✗",
-        guestsLbl: "Number of guests (including yourself)",
-        persons: "person(s)",
-        dietLbl: "Special dietary requirements?",
-        dietNoLbl: "No", dietYesLbl: "Yes",
-        dietPh: "e.g. vegan, gluten-free, nut allergy...",
-        accomLbl: "Do you need accommodation?",
-        accomPh: "— Please select —",
-        accomS: "Yes — single room",
-        accomD: "Yes — double room",
-        accomF: "Yes — family room",
-        accomN: "No, I have arranged my own",
-        msgLbl: "A note for the happy couple 💌",
-        msgPh: "Write your wishes here…",
+ attendNo: "Regretfully decline ✗",
+guestsLbl: "Number of guests (including yourself)",
+adultsLbl: "Adults",
+adultsNote: "Standard menu",
+childrenLbl: "Children",
+childrenNote: "Special children's menu",
+childrenHint: "(Only count children for whom you would like a special children's menu.)",
+persons: "person(s)",
+dietLbl: "Special dietary requirements?",
+dietNoLbl: "No", dietYesLbl: "Yes",
+dietPh: "e.g. vegan, gluten-free, nut allergy...",
+accomLbl: "Do you need accommodation?",
+accomPh: "— Please select —",
+accomS: "Yes — single room",
+accomD: "Yes — double room",
+accomF: "Yes — family room",
+accomN: "No, I have arranged my own",
+msgLbl: "A note for the happy couple 💌",
+msgPh: "Write your wishes here…",
         submitBtn: "Send my RSVP →",
         submittingBtn: "Sending...",
         successTitle: "Thank you so much!",
@@ -2365,18 +2430,58 @@
       });
     })();
 
-    /* ── Guest counter ─────────────────────────────────────────────── */
-    (function () {
-      let n = 1;
-      const disp = document.getElementById('gcDisplay');
-      const hidden = document.getElementById('gcVal');
-      document.getElementById('gcMinus').addEventListener('click', () => {
-        if (n > 1) { n--; disp.textContent = n; hidden.value = n; }
-      });
-      document.getElementById('gcPlus').addEventListener('click', () => {
-        if (n < 10) { n++; disp.textContent = n; hidden.value = n; }
-      });
-    })();
+
+/* ── Guest counters ───────────────────────────────────────────── */
+(function () {
+  let adults = 1;
+  let children = 0;
+
+  const adultsDisplay = document.getElementById('adultsDisplay');
+  const childrenDisplay = document.getElementById('childrenDisplay');
+  const adultsHidden = document.getElementById('adultsVal');
+  const childrenHidden = document.getElementById('childrenVal');
+  const guestsHidden = document.getElementById('gcVal');
+
+  function updateCounters() {
+    adultsDisplay.textContent = adults;
+    childrenDisplay.textContent = children;
+
+    adultsHidden.value = adults;
+    childrenHidden.value = children;
+    guestsHidden.value = adults + children;
+  }
+
+  document.getElementById('adultsMinus').addEventListener('click', () => {
+    if (adults > 1) {
+      adults--;
+      updateCounters();
+    }
+  });
+
+  document.getElementById('adultsPlus').addEventListener('click', () => {
+    if (adults + children < 10) {
+      adults++;
+      updateCounters();
+    }
+  });
+
+  document.getElementById('childrenMinus').addEventListener('click', () => {
+    if (children > 0) {
+      children--;
+      updateCounters();
+    }
+  });
+
+  document.getElementById('childrenPlus').addEventListener('click', () => {
+    if (adults + children < 10) {
+      children++;
+      updateCounters();
+    }
+  });
+
+  updateCounters();
+})();
+
 
     /* ── Attendance: collapse extra fields when declining ──────────── */
     const acceptFields = document.getElementById('acceptFields');
@@ -2474,14 +2579,17 @@
         document.getElementById('accommodation')?.value || '',
         ['', 'single', 'double', 'family', 'none'], ''
       );
-
-      const payload = {
-        firstName: fn,
-        lastName: ln,
-        email: em,
-        attendance: at,
-        guests,
-        dietary,
+const adults = Number(document.getElementById('adultsVal').value);
+const children = Number(document.getElementById('childrenVal').value);
+const payload = {
+    firstName: fn,
+    lastName: ln,
+    email: em,
+    attendance: at,
+    guests,
+    adults,
+    children,
+    dietary,
         dietaryText: sanitizeLine(document.querySelector('input[name="dietaryText"]')?.value, 200),
         accommodation,
         message: sanitizeMultiline(document.getElementById('message')?.value, 1000),
