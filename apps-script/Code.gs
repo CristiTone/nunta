@@ -42,27 +42,30 @@ function doPost(e) {
 
     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Raspunsuri');
 
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow([
-        'Data trimiterii', 'Prenume', 'Nume', 'Email',
-        'Participă', 'Nr. invitați', 'Cerințe alimentare',
-        'Detalii alimentare', 'Cazare', 'Mesaj', 'Limbă'
-      ]);
-    }
+if (sheet.getLastRow() === 0) {
+  sheet.appendRow([
+    'Data trimiterii', 'Prenume', 'Nume', 'Email',
+    'Participă', 'Nr. invitați', 'Cerințe alimentare',
+    'Detalii alimentare', 'Cazare', 'Mesaj', 'Limbă',
+    'Adulți', 'Copii'
+  ]);
+}
 
-    sheet.appendRow([
-      Utilities.formatDate(new Date(data.submittedAt), Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm:ss'),
-      data.firstName,
-      data.lastName,
-      data.email,
-      data.attendance === 'yes' ? 'Da' : 'Nu',
-      data.attendance === 'yes' ? data.guests : '',
-      data.dietary === 'yes' ? 'Da' : 'Nu',
-      data.dietaryText || '',
-      data.accommodation || '',
-      data.message || '',
-      data.lang || '',
-    ]);
+ sheet.appendRow([
+  Utilities.formatDate(new Date(data.submittedAt), Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm:ss'),
+  data.firstName,
+  data.lastName,
+  data.email,
+  data.attendance === 'yes' ? 'Da' : 'Nu',
+  data.attendance === 'yes' ? data.guests : '',
+  data.dietary === 'yes' ? 'Da' : 'Nu',
+  data.dietaryText || '',
+  data.accommodation || '',
+  data.message || '',
+  data.lang || '',
+  data.attendance === 'yes' ? data.adults : '',
+  data.attendance === 'yes' ? data.children : '',
+]);
 
     // A notification-email failure shouldn't erase a successfully saved RSVP,
     // so it's isolated in its own try/catch and just logged for later review
